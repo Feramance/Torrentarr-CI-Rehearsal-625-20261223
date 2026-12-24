@@ -19,12 +19,13 @@ segment to 1. Build releases increment that segment only.
 
 ## Credentials and protected branches
 
-Configure the repository-scoped fine-grained `PAT` secret with permission to
-read checks and issues, create and merge PRs, push automation branches and
-dispatch Actions workflows. Release and weekly automation use it to initiate
-normal CI. The built-in GitHub token is scoped to the job performing checks,
-dependency submission, release publication, package publishing or Pages
-deployment.
+Configure the repository-scoped fine-grained `PAT` secret with read and write
+access to Actions, Contents and Pull requests. Metadata read access is automatic.
+Release and weekly automation use this token to push branches, create and merge
+PRs, and dispatch normal CI. Check and classification verification uses the
+built-in GitHub token with read permissions. Fine-grained PATs do not expose
+Checks permissions. The built-in token also handles dependency submission,
+release publication, package publishing and Pages deployment.
 
 Keep `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` configured for the production
 Docker Hub repository. A rehearsal repository requires its own separate PAT,
@@ -51,7 +52,8 @@ workflow and classifier tests, config schema generation, pinned OpenAPI parity,
 documentation build and internal links, and CodeQL analysis of C#,
 JavaScript/TypeScript, Python and workflows are required. External documentation
 link checking is advisory. Documentation-only pull requests run the same
-required validation matrix.
+required validation matrix. Intel macOS uses complementary test filters on
+parallel native runners, covering the entire non-live suite.
 
 PR and nightly images are promoted only after applicable validation. Candidate
 images are assembled from the individual tested native images and are pulled
